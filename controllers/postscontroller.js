@@ -20,7 +20,13 @@ function index(req, res) {
 function show(req, res) {
     const id = parseInt(req.params.id);
 
-    const sql = `SELECT * FROM posts WHERE id = ${id}`;
+    const sql = `
+                    SELECT posts.id AS "ID", posts.title AS "Title", posts.content AS "Content", tags.label AS "Tags" 
+                    FROM posts
+                    JOIN post_tag ON posts.id = post_id
+                    JOIN tags ON post_tag.tag_id = tag_id 
+                `;
+
 
     connection.query(sql, (err, result) => {
 
