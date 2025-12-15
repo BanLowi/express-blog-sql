@@ -20,17 +20,17 @@ function index(req, res) {
 function show(req, res) {
     const id = parseInt(req.params.id);
 
-    const findPost = posts.find(post => post.id == id);
+    const sql = `SELECT * FROM posts WHERE id = ${id}`;
 
-    if (!findPost) {
+    connection.query(sql, (err, result) => {
 
-        return res.status(404).json({
-            error: "Not Found",
-            message: "Post not found"
-        })
-    };
+        if (err) {
 
-    res.json(findPost);
+            return res.status(500).json({ error: true, message: "Database query fail" })
+        };
+
+        res.status(200).json(result);
+    })
 }
 
 function store(req, res) {
