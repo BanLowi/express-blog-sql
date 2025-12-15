@@ -1,18 +1,24 @@
 const posts = require("../data/posts");
+const connection = require("../data/connection");
 
 function index(req, res) {
 
-    let filteredPosts = posts;
+    const sql = "SELECT * FROM posts";
 
-    if (req.query.title) {
-        filteredPosts = posts.filter(post => post.includes(req.query.title))
-    };
+    connection.query(sql, (err, result) => {
 
-    res.json(posts)
-}
+        if (err) {
+
+            return res.status(500).json({ error: true, message: "Database query fail" })
+        };
+
+        res.json(result);
+    })
+
+};
 
 function show(req, res) {
-    const id = parseInt(req.params.id)
+    const id = parseInt(req.params.id);
 
     const findPost = posts.find(post => post.id == id);
 
@@ -22,9 +28,9 @@ function show(req, res) {
             error: "Not Found",
             message: "Post not found"
         })
-    }
+    };
 
-    res.json(findPost)
+    res.json(findPost);
 }
 
 function store(req, res) {
