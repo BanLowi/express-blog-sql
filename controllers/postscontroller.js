@@ -12,7 +12,7 @@ function index(req, res) {
             return res.status(500).json({ error: true, message: "Database query fail" })
         };
 
-        res.json(result);
+        res.status(200).json(result);
     })
 
 };
@@ -79,21 +79,17 @@ function modify(req, res) {
 function destroy(req, res) {
     const id = parseInt(req.params.id)
 
-    const findPost = posts.find(post => post.id == id);
+    const sql = `DELETE FROM posts WHERE id = ${id}`;
 
-    if (!findPost) {
+    connection.query(sql, (err, result) => {
 
-        return res.status(404).json({
-            error: "Not Found",
-            message: "Post not found"
-        })
-    }
+        if (err) {
 
-    posts.splice(posts.indexOf(findPost), 1);
+            return res.status(500).json({ error: true, message: "Database query fail" })
+        };
 
-    res.send(posts)
-
-    res.status(204)
+        res.status(204).json(result);
+    })
 }
 
 module.exports = { index, show, store, update, modify, destroy }
